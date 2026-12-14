@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journées Portes Ouvertes – Lycée Norman Foster</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2b548f;
+      --accent: #e06d1b;
+      --accent-hover: #c55a0e;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --success: #0f766e;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 0.25rem;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.85rem 1.25rem;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e5e7eb;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #eef2f6;
+    }
+
+    .info-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .info-banner.warn {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label.field-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    span.req {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="url"],
+    input[type="password"],
+    select {
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.15);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .radio-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.68rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fafafa;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .radio-pill:hover {
+      border-color: var(--primary-light);
+      background: #f0f4fa;
+    }
+
+    .radio-pill input[type="radio"],
+    .radio-pill input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .radio-pill:has(input:checked),
+    .radio-pill.checked {
+      background: #e8f0fe;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .formations-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .formations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .connaissance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .formation-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fafafa;
+      transition: all 0.15s;
+      user-select: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .formation-item:hover {
+      border-color: var(--primary-light);
+      background: #f0f4fa;
+    }
+
+    .formation-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .formation-item:has(input:checked),
+    .formation-item.checked {
+      background: #e8f0fe;
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.95rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .alert.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      display: block;
+    }
+
+    .alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      display: block;
+    }
+
+    /* QR Code Box */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+      padding: 1.25rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .qr-preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+
+    #qrcodeCanvas {
+      padding: 8px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+
+    .qr-url-display {
+      font-size: 0.82rem;
+      color: var(--muted);
+      word-break: break-all;
+      text-align: center;
+    }
+
+    /* Tableau & Outils Admin */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .filters input,
+    .filters select {
+      min-width: 170px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary-soft {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-export {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-pill {
+      background: #eef2f6;
+      color: var(--primary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .stat-pill.internat {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .stat-pill.voie {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th:hover {
+      background: var(--primary-light);
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    tbody tr:hover {
+      background: #f0f4fa;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      margin: 0.1rem;
+      white-space: nowrap;
+    }
+
+    .tag-voie {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      margin: 0.1rem;
+      white-space: nowrap;
+    }
+
+    .tag-canal {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      margin: 0.1rem;
+      white-space: nowrap;
+    }
+
+    .tag-oui {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .tag-non {
+      display: inline-block;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .lock-box {
+      max-width: 440px;
+      margin: 1rem auto;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.3rem; }
+      .card { padding: 1.2rem; }
+      .formations-grid, .connaissance-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lycée Norman Foster — Journées Portes Ouvertes</h1>
+  <p>Espace d'accueil et d'enregistrement des visiteurs</p>
+</header>
+
+<div class="container">
+  <!-- Barre d'onglets : masquée automatiquement si ?vue=visiteur est dans l'URL -->
+  <div class="tabs" id="tabsBar">
+    <button type="button" class="tab-btn active" id="tabFormBtn" onclick="switchTab('form')">
+      📝 Formulaire Visiteur
+    </button>
+    <button type="button" class="tab-btn" id="tabTableBtn" onclick="switchTab('table')">
+      📊 Tableau &amp; QR Code (Équipe) <span class="badge" id="visitorCount">0</span>
+    </button>
+  </div>
+
+  <!-- ONGLET 1 : FORMULAIRE VISITEUR -->
+  <div id="formSection" class="card">
+    <h2 class="section-title">Fiche de renseignements visiteur</h2>
+
+    <div id="alertBox" class="alert"></div>
+
+    <form id="visitorForm" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="field-label" for="nom">Nom <span class="req">*</span></label>
+          <input type="text" id="nom" name="nom" placeholder="Ex : DUPONT" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="prenom">Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" name="prenom" placeholder="Ex : Camille" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="origine">Formation / Classe d'origine <span class="req">*</span></label>
+          <input type="text" id="origine" name="origine" list="originesList" placeholder="Ex : 3ème Collège, Seconde, CAP..." required autocomplete="off">
+          <datalist id="originesList">
+            <option value="3ème Générale">
+            <option value="3ème Prépa-Métiers">
+            <option value="Seconde Générale et Technologique">
+            <option value="Seconde Professionnelle">
+            <option value="Première / Terminale Générale">
+            <option value="Première / Terminale Technologique (STI2D...)">
+            <option value="Première / Terminale Professionnelle">
+            <option value="CAP">
+            <option value="BTS">
+            <option value="Demandeur d'emploi / Reconversion">
+            <option value="Autre">
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="etablissement">Établissement d'origine <span class="req">*</span></label>
+          <input type="text" id="etablissement" name="etablissement" placeholder="Saisir le nom de l'établissement (ou Autre)" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="departement">Département d'origine <span class="req">*</span></label>
+          <select id="departement" name="departement" required>
+            <option value="">-- Sélectionner un département --</option>
+            <option value="82 - Tarn-et-Garonne">82 - Tarn-et-Garonne</option>
+            <option value="31 - Haute-Garonne">31 - Haute-Garonne</option>
+            <option value="32 - Gers">32 - Gers</option>
+            <option value="47 - Lot-et-Garonne">47 - Lot-et-Garonne</option>
+            <option value="46 - Lot">46 - Lot</option>
+            <option value="81 - Tarn">81 - Tarn</option>
+            <option value="09 - Ariège">09 - Ariège</option>
+            <option value="12 - Aveyron">12 - Aveyron</option>
+            <option value="65 - Hautes-Pyrénées">65 - Hautes-Pyrénées</option>
+            <option value="11 - Aude">11 - Aude</option>
+            <option value="33 - Gironde">33 - Gironde</option>
+            <option value="40 - Landes">40 - Landes</option>
+            <option value="64 - Pyrénées-Atlantiques">64 - Pyrénées-Atlantiques</option>
+            <option value="24 - Dordogne">24 - Dordogne</option>
+            <option value="34 - Hérault">34 - Hérault</option>
+            <option value="66 - Pyrénées-Orientales">66 - Pyrénées-Orientales</option>
+            <option value="30 - Gard">30 - Gard</option>
+            <option value="48 - Lozère">48 - Lozère</option>
+            <option value="Autre département / Hors Occitanie">Autre département / Hors Occitanie</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="telephone">Téléphone <span class="req">*</span></label>
+          <input type="tel" id="telephone" name="telephone" placeholder="Ex : 06 12 34 56 78" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="email">Adresse e-mail <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="Ex : camille.dupont@exemple.fr" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Souhait d'internat <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="internat" value="Oui" required>
+              <span>Oui</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="internat" value="Non" required>
+              <span>Non</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Préférence de formation <span class="req">*</span> (1 ou 2 choix)</label>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="checkbox" name="preferenceVoie" value="Formation scolaire">
+              <span>Formation scolaire</span>
+            </label>
+            <label class="radio-pill">
+              <input type="checkbox" name="preferenceVoie" value="Apprentissage">
+              <span>Apprentissage</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="formations-header">
+        <label class="field-label">Formation(s) souhaitée(s) au Lycée Norman Foster <span class="req">*</span> (un ou plusieurs choix)</label>
+      </div>
+
+      <div class="formations-grid" id="formationsContainer">
+        <label class="formation-item"><input type="checkbox" name="formations" value="CAP MIT"><span>CAP MIT</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Bac Pro ICCER"><span>Bac Pro ICCER</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Bac Pro ORGO"><span>Bac Pro ORGO</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Bac Pro TP"><span>Bac Pro TP</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Bac Pro TMA"><span>Bac Pro TMA</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Bac GT"><span>Bac GT</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Bac Pro TEBAA"><span>Bac Pro TEBAA</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Bac Pro TEBEE"><span>Bac Pro TEBEE</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="BTS MGTMN"><span>BTS MGTMN</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="BTS TP"><span>BTS TP</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Licence Pro TMA"><span>Licence Pro TMA</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Titre Pro CCGO"><span>Titre Pro CCGO</span></label>
+        <label class="formation-item"><input type="checkbox" name="formations" value="Titre Pro TEMCC"><span>Titre Pro TEMCC</span></label>
+      </div>
+
+      <div class="formations-header">
+        <label class="field-label">Comment avez-vous connu le lycée Norman FOSTER ? <span class="req">*</span> (un ou plusieurs choix)</label>
+      </div>
+
+      <div class="connaissance-grid" id="connaissanceContainer">
+        <label class="formation-item"><input type="checkbox" name="connaissance" value="Infosup"><span>Infosup</span></label>
+        <label class="formation-item"><input type="checkbox" name="connaissance" value="Parcoursup"><span>Parcoursup</span></label>
+        <label class="formation-item"><input type="checkbox" name="connaissance" value="Recherche internet"><span>Recherche internet</span></label>
+        <label class="formation-item"><input type="checkbox" name="connaissance" value="Présentation au sein de mon établissement"><span>Présentation au sein de mon établissement</span></label>
+        <label class="formation-item"><input type="checkbox" name="connaissance" value="Conseillère d'orientation"><span>Conseillère d'orientation</span></label>
+        <label class="formation-item"><input type="checkbox" name="connaissance" value="Dispositif BatiTMaths"><span>Dispositif BatiTMaths</span></label>
+        <label class="formation-item"><input type="checkbox" name="connaissance" value="Autre" id="connaissanceAutreCb"><span>Autre</span></label>
+      </div>
+
+      <div class="form-group hidden" id="connaissanceAutreGroup" style="margin-bottom: 1.5rem;">
+        <label class="field-label" for="connaissanceAutreText">Précisez (facultatif)</label>
+        <input type="text" id="connaissanceAutreText" placeholder="Ex : Bouche-à-oreille, famille, salon, presse..." autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Enregistrer ma visite</button>
+    </form>
+  </div>
+
+  <!-- ONGLET 2 : ESPACE ÉQUIPE (CONNEXION SHEETS + QR CODE + TABLEAU) -->
+  <div id="tableSection" class="card hidden">
+    <!-- Écran de verrouillage par code d'accès -->
+    <div id="adminLockBox" class="lock-box">
+      <h2 class="section-title">Accès réservé à l'équipe d'organisation</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem;">
+        Saisissez le code d'accès de l'équipe pour configurer le Google Sheets, générer le QR Code visiteur et consulter les réponses.
+      </p>
+      <div class="form-group" style="margin-bottom: 1rem; text-align: left;">
+        <label class="field-label" for="adminPinInput">Code d'accès équipe (par défaut : <code>foster2026</code>)</label>
+        <input type="password" id="adminPinInput" placeholder="Code d'accès" onkeydown="if(event.key==='Enter') unlockAdmin()">
+      </div>
+      <button type="button" class="btn-submit" onclick="unlockAdmin()">Déverrouiller l'espace équipe</button>
+      <p id="pinError" class="hidden" style="color: var(--danger); font-weight: 600; margin-top: 0.75rem;">Code incorrect.</p>
+    </div>
+
+    <!-- Contenu équipe déverrouillé -->
+    <div id="adminContent" class="hidden">
+      <h2 class="section-title">1. Connexion Google Sheets &amp; Création du QR Code visiteur</h2>
+
+      <div class="info-banner">
+        <strong>Comment ça fonctionne :</strong> Les visiteurs scannent le QR Code (qui ouvre ce fichier avec le paramètre <code>?vue=visiteur</code> masquant l'onglet équipe). Chaque réponse est envoyée directement vers votre <strong>Google Sheets</strong> via l'URL de votre script Google Apps Script.
+      </div>
+
+      <div class="qr-grid">
+        <div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="field-label" for="sheetsWebhookUrl">URL du Web App Google Apps Script (Google Sheets)</label>
+            <input type="url" id="sheetsWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveConfig()">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="field-label" for="publicFormUrl">Adresse publique du formulaire (avec masque visiteur)</label>
+            <input type="url" id="publicFormUrl" placeholder="Ex : https://votresite.fr/jpo.html?vue=visiteur" oninput="generateQRCode()">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="field-label" for="newAdminPin">Modifier le code d'accès équipe</label>
+            <input type="text" id="newAdminPin" placeholder="foster2026" oninput="saveConfig()">
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-secondary btn-primary-soft" onclick="generateQRCode()">🔄 Mettre à jour le QR Code</button>
+            <button type="button" class="btn-secondary btn-export" onclick="downloadQRCode()">⬇️ Télécharger le QR Code (PNG)</button>
+            <button type="button" class="btn-secondary btn-primary-soft" onclick="copyVisitorLink()">📋 Copier le lien visiteur</button>
+          </div>
+        </div>
+
+        <div class="qr-preview-box">
+          <strong style="color: var(--primary);">QR Code Visiteur (sans onglet équipe)</strong>
+          <div id="qrcodeCanvas"></div>
+          <div class="qr-url-display" id="qrUrlText"></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">2. Réponses centralisées</h2>
+      <div class="info-banner warn" id="sheetsStatusBanner">
+        Aucune URL Google Sheets configurée : les réponses sont affichées localement sur cet appareil. Renseignez l'URL du script Google Apps Script ci-dessus pour centraliser toutes les réponses dans votre Google Sheets.
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Rechercher nom, établissement, dép., canal..." oninput="renderTable()">
+          <select id="filterFormation" onchange="renderTable()">
+            <option value="">Toutes les formations</option>
+            <option value="CAP MIT">CAP MIT</option>
+            <option value="Bac Pro ICCER">Bac Pro ICCER</option>
+            <option value="Bac Pro ORGO">Bac Pro ORGO</option>
+            <option value="Bac Pro TP">Bac Pro TP</option>
+            <option value="Bac Pro TMA">Bac Pro TMA</option>
+            <option value="Bac GT">Bac GT</option>
+            <option value="Bac Pro TEBAA">Bac Pro TEBAA</option>
+            <option value="Bac Pro TEBEE">Bac Pro TEBEE</option>
+            <option value="BTS MGTMN">BTS MGTMN</option>
+            <option value="BTS TP">BTS TP</option>
+            <option value="Licence Pro TMA">Licence Pro TMA</option>
+            <option value="Titre Pro CCGO">Titre Pro CCGO</option>
+            <option value="Titre Pro TEMCC">Titre Pro TEMCC</option>
+          </select>
+          <select id="filterVoie" onchange="renderTable()">
+            <option value="">Scolaire / Apprentissage : Tous</option>
+            <option value="Formation scolaire">Formation scolaire</option>
+            <option value="Apprentissage">Apprentissage</option>
+          </select>
+          <select id="filterDepartement" onchange="renderTable()">
+            <option value="">Tous les départements</option>
+          </select>
+          <select id="filterInternat" onchange="renderTable()">
+            <option value="">Internat : Tous</option>
+            <option value="Oui">Internat : Oui</option>
+            <option value="Non">Internat : Non</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-secondary btn-primary-soft" onclick="syncFromSheets()">🔄 Actualiser depuis Sheets</button>
+          <button type="button" class="btn-secondary btn-export" onclick="exportCSV()">📥 Exporter en CSV (Excel)</button>
+          <button type="button" class="btn-secondary btn-danger" onclick="clearLocalData()">🗑️ Effacer cache local</button>
+        </div>
+      </div>
+
+      <div class="stats-bar" id="statsBar"></div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortBy('date')">Heure ↕</th>
+              <th onclick="sortBy('nom')">Nom ↕</th>
+              <th onclick="sortBy('prenom')">Prénom ↕</th>
+              <th onclick="sortBy('origine')">Classe/Form. d'origine ↕</th>
+              <th onclick="sortBy('etablissement')">Établissement d'origine ↕</th>
+              <th onclick="sortBy('departement')">Dép. ↕</th>
+              <th onclick="sortBy('telephone')">Téléphone</th>
+              <th onclick="sortBy('email')">E-mail</th>
+              <th onclick="sortBy('internat')">Internat ↕</th>
+              <th onclick="sortBy('preferenceVoie')">Préf. formation ↕</th>
+              <th onclick="sortBy('formations')">Formations choisies ↕</th>
+              <th onclick="sortBy('connaissance')">Connaissance lycée ↕</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        Aucun visiteur enregistré pour le moment.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FORMATIONS = [
+    "CAP MIT",
+    "Bac Pro ICCER",
+    "Bac Pro ORGO",
+    "Bac Pro TP",
+    "Bac Pro TMA",
+    "Bac GT",
+    "Bac Pro TEBAA",
+    "Bac Pro TEBEE",
+    "BTS MGTMN",
+    "BTS TP",
+    "Licence Pro TMA",
+    "Titre Pro CCGO",
+    "Titre Pro TEMCC"
+  ];
+
+  const STORAGE_KEY = "jpo_norman_foster_visiteurs_v1";
+  const CONFIG_KEY = "jpo_norman_foster_config_v1";
+
+  let visiteurs = [];
+  try {
+    visiteurs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch (e) {
+    visiteurs = [];
+  }
+
+  let config = {
+    sheetsUrl: "",
+    publicUrl: "",
+    adminPin: "foster2026"
+  };
+  try {
+    const savedCfg = JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}");
+    config = { ...config, ...savedCfg };
+  } catch (e) {}
+
+  let isAdminUnlocked = false;
+  let sortField = "date";
+  let sortAsc = false;
+  let qrInstance = null;
+
+  // Détection du mode visiteur public via ?vue=visiteur
+  const urlParams = new URLSearchParams(window.location.search);
+  const isPublicVisitorView = urlParams.get("vue") === "visiteur";
+  if (isPublicVisitorView) {
+    document.getElementById("tabsBar").classList.add("hidden");
+    document.getElementById("tableSection").classList.add("hidden");
+    document.getElementById("formSection").classList.remove("hidden");
+  }
+
+  function initConfigFields() {
+    document.getElementById("sheetsWebhookUrl").value = config.sheetsUrl || "";
+    document.getElementById("newAdminPin").value = config.adminPin || "foster2026";
+    const defaultPublicUrl = buildDefaultVisitorUrl();
+    document.getElementById("publicFormUrl").value = config.publicUrl || defaultPublicUrl;
+    updateSheetsBanner();
+  }
+
+  function buildDefaultVisitorUrl() {
+    const base = window.location.href.split("?")[0];
+    if (!base || base.startsWith("file://")) {
+      return "https://votresite.fr/jpo-lycee-norman-foster.html?vue=visiteur";
+    }
+    return base + "?vue=visiteur";
+  }
+
+  function saveConfig() {
+    config.sheetsUrl = document.getElementById("sheetsWebhookUrl").value.trim();
+    config.publicUrl = document.getElementById("publicFormUrl").value.trim();
+    const updatedPin = document.getElementById("newAdminPin").value.trim();
+    if (updatedPin) {
+      config.adminPin = updatedPin;
+    }
+    try {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+    } catch (e) {}
+    updateSheetsBanner();
+    generateQRCode();
+  }
+
+  function updateSheetsBanner() {
+    const banner = document.getElementById("sheetsStatusBanner");
+    if (!banner) return;
+    if (config.sheetsUrl) {
+      banner.className = "info-banner";
+      banner.innerHTML = '<strong>Google Sheets connecté :</strong> Les nouvelles réponses sont transmises automatiquement à votre feuille de calcul.';
+    } else {
+      banner.className = "info-banner warn";
+      banner.innerHTML = 'Aucune URL Google Sheets configurée : les réponses sont affichées localement sur cet appareil. Renseignez l\'URL du script Google Apps Script ci-dessus pour centraliser toutes les réponses dans votre Google Sheets.';
+    }
+  }
+
+  function generateQRCode() {
+    const container = document.getElementById("qrcodeCanvas");
+    const urlTextEl = document.getElementById("qrUrlText");
+    if (!container) return;
+
+    let targetUrl = document.getElementById("publicFormUrl").value.trim() || buildDefaultVisitorUrl();
+    if (!targetUrl.includes("vue=visiteur")) {
+      targetUrl += (targetUrl.includes("?") ? "&" : "?") + "vue=visiteur";
+    }
+
+    container.innerHTML = "";
+    urlTextEl.textContent = targetUrl;
+
+    if (typeof QRCode !== "undefined") {
+      qrInstance = new QRCode(container, {
+        text: targetUrl,
+        width: 196,
+        height: 196,
+        colorDark: "#1b365d",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      container.textContent = "QR Code indisponible hors ligne (connexion requise pour charger la bibliothèque).";
+    }
+  }
+
+  function downloadQRCode() {
+    const canvas = document.querySelector("#qrcodeCanvas canvas");
+    const img = document.querySelector("#qrcodeCanvas img");
+    let dataUrl = "";
+    if (canvas) {
+      dataUrl = canvas.toDataURL("image/png");
+    } else if (img && img.src) {
+      dataUrl = img.src;
+    }
+    if (!dataUrl) {
+      alert("Le QR Code n'est pas encore généré.");
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = "QRCode_JPO_Lycee_Norman_Foster.png";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function copyVisitorLink() {
+    const urlText = document.getElementById("qrUrlText").textContent.trim();
+    if (!urlText) return;
+    navigator.clipboard.writeText(urlText).then(() => {
+      alert("Lien visiteur copié dans le presse-papiers !");
+    }).catch(() => {
+      prompt("Copiez ce lien visiteur :", urlText);
+    });
+  }
+
+  function unlockAdmin() {
+    const entered = document.getElementById("adminPinInput").value.trim();
+    const expected = config.adminPin || "foster2026";
+    if (entered === expected) {
+      isAdminUnlocked = true;
+      document.getElementById("pinError").classList.add("hidden");
+      document.getElementById("adminLockBox").classList.add("hidden");
+      document.getElementById("adminContent").classList.remove("hidden");
+      initConfigFields();
+      generateQRCode();
+      updateDepartementFilter();
+      renderTable();
+      if (config.sheetsUrl) {
+        syncFromSheets();
+      }
+    } else {
+      document.getElementById("pinError").classList.remove("hidden");
+    }
+  }
+
+  document.querySelectorAll('input[name="formations"], input[name="connaissance"]').forEach(cb => {
+    cb.addEventListener("change", () => {
+      cb.closest(".formation-item").classList.toggle("checked", cb.checked);
+      if (cb.id === "connaissanceAutreCb") {
+        document.getElementById("connaissanceAutreGroup").classList.toggle("hidden", !cb.checked);
+      }
+    });
+  });
+
+  document.querySelectorAll('input[name="preferenceVoie"]').forEach(cb => {
+    cb.addEventListener("change", () => {
+      cb.closest(".radio-pill").classList.toggle("checked", cb.checked);
+    });
+  });
+
+  document.querySelectorAll('input[name="internat"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+      document.querySelectorAll('input[name="internat"]').forEach(r => {
+        r.closest(".radio-pill").classList.remove("checked");
+      });
+      if (radio.checked) {
+        radio.closest(".radio-pill").classList.add("checked");
+      }
+    });
+  });
+
+  function switchTab(tab) {
+    if (isPublicVisitorView) return;
+    const isForm = tab === "form";
+    document.getElementById("formSection").classList.toggle("hidden", !isForm);
+    document.getElementById("tableSection").classList.toggle("hidden", isForm);
+    document.getElementById("tabFormBtn").classList.toggle("active", isForm);
+    document.getElementById("tabTableBtn").classList.toggle("active", !isForm);
+    if (!isForm) {
+      if (isAdminUnlocked) {
+        initConfigFields();
+        generateQRCode();
+        updateDepartementFilter();
+        renderTable();
+      } else {
+        document.getElementById("adminLockBox").classList.remove("hidden");
+        document.getElementById("adminContent").classList.add("hidden");
+      }
+    }
+  }
+
+  function showAlert(message, type) {
+    const box = document.getElementById("alertBox");
+    box.textContent = message;
+    box.className = "alert " + type;
+    if (type === "success") {
+      setTimeout(() => {
+        box.className = "alert";
+      }, 5000);
+    }
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(visiteurs));
+    } catch (e) {}
+    document.getElementById("visitorCount").textContent = visiteurs.length;
+  }
+
+  async function sendToGoogleSheets(entry) {
+    if (!config.sheetsUrl) return { ok: false, noUrl: true };
+    try {
+      await fetch(config.sheetsUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(entry)
+      });
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err };
+    }
+  }
+
+  async function syncFromSheets() {
+    if (!config.sheetsUrl) {
+      alert("Veuillez d'abord renseigner l'URL du Web App Google Apps Script.");
+      return;
+    }
+    try {
+      const response = await fetch(config.sheetsUrl + "?action=list");
+      const data = await response.json();
+      if (Array.isArray(data.records)) {
+        visiteurs = data.records;
+        saveToStorage();
+        updateDepartementFilter();
+        renderTable();
+      }
+    } catch (err) {
+      alert("Impossible de lire les données depuis Google Sheets (vérifiez que le script Web App autorise l'accès 'Tout le monde' et gère doGet).");
+    }
+  }
+
+  document.getElementById("visitorForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value.trim().toUpperCase();
+    const prenom = document.getElementById("prenom").value.trim();
+    const origine = document.getElementById("origine").value.trim();
+    const etablissement = document.getElementById("etablissement").value.trim();
+    const departement = document.getElementById("departement").value.trim();
+    const telephone = document.getElementById("telephone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const internatRadio = document.querySelector('input[name="internat"]:checked');
+    const internat = internatRadio ? internatRadio.value : "";
+
+    const selectedVoies = Array.from(
+      document.querySelectorAll('input[name="preferenceVoie"]:checked')
+    ).map(cb => cb.value);
+
+    const selectedFormations = Array.from(
+      document.querySelectorAll('input[name="formations"]:checked')
+    ).map(cb => cb.value);
+
+    const autreText = document.getElementById("connaissanceAutreText").value.trim();
+    const selectedConnaissance = Array.from(
+      document.querySelectorAll('input[name="connaissance"]:checked')
+    ).map(cb => {
+      if (cb.value === "Autre" && autreText) {
+        return "Autre (" + autreText + ")";
+      }
+      return cb.value;
+    });
+
+    if (!nom || !prenom || !origine || !etablissement || !departement || !telephone || !email) {
+      showAlert("Veuillez remplir tous les champs obligatoires.", "error");
+      return;
+    }
+
+    if (!internat) {
+      showAlert("Veuillez indiquer si vous êtes intéressé(e) par l'internat (Oui ou Non).", "error");
+      return;
+    }
+
+    if (selectedVoies.length === 0) {
+      showAlert("Veuillez cocher au moins une préférence de formation (Formation scolaire et/ou Apprentissage).", "error");
+      return;
+    }
+
+    if (selectedFormations.length === 0) {
+      showAlert("Veuillez sélectionner au moins une formation souhaitée.", "error");
+      return;
+    }
+
+    if (selectedConnaissance.length === 0) {
+      showAlert("Veuillez indiquer comment vous avez connu le lycée Norman FOSTER.", "error");
+      return;
+    }
+
+    const now = new Date();
+    const horodatage = now.toLocaleDateString("fr-FR") + " " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+    const entry = {
+      id: Date.now(),
+      timestamp: now.getTime(),
+      date: horodatage,
+      nom: nom,
+      prenom: prenom.charAt(0).toUpperCase() + prenom.slice(1),
+      origine: origine,
+      etablissement: etablissement,
+      departement: departement,
+      telephone: telephone,
+      email: email,
+      internat: internat,
+      preferenceVoie: selectedVoies,
+      formations: selectedFormations,
+      connaissance: selectedConnaissance
+    };
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Enregistrement en cours...";
+
+    if (!isPublicVisitorView) {
+      visiteurs.unshift(entry);
+      saveToStorage();
+    }
+
+    const sheetResult = await sendToGoogleSheets(entry);
+
+    btn.disabled = false;
+    btn.textContent = "Enregistrer ma visite";
+
+    this.reset();
+    document.querySelectorAll(".formation-item, .radio-pill").forEach(el => el.classList.remove("checked"));
+    document.getElementById("connaissanceAutreGroup").classList.add("hidden");
+
+    if (sheetResult.ok) {
+      showAlert("Merci " + entry.prenom + " ! Votre visite a bien été enregistrée dans le fichier central.", "success");
+    } else {
+      showAlert("Merci " + entry.prenom + " ! Votre visite a bien été enregistrée.", "success");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function updateDepartementFilter() {
+    const select = document.getElementById("filterDepartement");
+    const current = select.value;
+    const deps = Array.from(new Set(visiteurs.map(v => v.departement).filter(Boolean))).sort();
+    select.innerHTML = '<option value="">Tous les départements</option>';
+    deps.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d;
+      opt.textContent = d;
+      select.appendChild(opt);
+    });
+    if (deps.includes(current)) select.value = current;
+  }
+
+  function sortBy(field) {
+    if (sortField === field) {
+      sortAsc = !sortAsc;
+    } else {
+      sortField = field;
+      sortAsc = true;
+    }
+    renderTable();
+  }
+
+  function renderStats() {
+    const statsBar = document.getElementById("statsBar");
+    statsBar.innerHTML = "";
+
+    if (visiteurs.length > 0) {
+      const internatOuiCount = visiteurs.filter(v => v.internat === "Oui").length;
+      const internatPill = document.createElement("span");
+      internatPill.className = "stat-pill internat";
+      internatPill.textContent = `Internat (Oui) : ${internatOuiCount}`;
+      statsBar.appendChild(internatPill);
+
+      const scolaireCount = visiteurs.filter(v => (v.preferenceVoie || []).includes("Formation scolaire")).length;
+      const appCount = visiteurs.filter(v => (v.preferenceVoie || []).includes("Apprentissage")).length;
+
+      if (scolaireCount > 0) {
+        const p = document.createElement("span");
+        p.className = "stat-pill voie";
+        p.textContent = `Scolaire : ${scolaireCount}`;
+        statsBar.appendChild(p);
+      }
+      if (appCount > 0) {
+        const p = document.createElement("span");
+        p.className = "stat-pill voie";
+        p.textContent = `Apprentissage : ${appCount}`;
+        statsBar.appendChild(p);
+      }
+    }
+
+    const counts = {};
+    FORMATIONS.forEach(f => counts[f] = 0);
+    visiteurs.forEach(v => {
+      (v.formations || []).forEach(f => {
+        if (counts[f] !== undefined) counts[f]++;
+      });
+    });
+
+    Object.entries(counts)
+      .filter(([, count]) => count > 0)
+      .sort((a, b) => b[1] - a[1])
+      .forEach(([formation, count]) => {
+        const pill = document.createElement("span");
+        pill.className = "stat-pill";
+        pill.textContent = `${formation} : ${count}`;
+        statsBar.appendChild(pill);
+      });
+  }
+
+  function renderTable() {
+    if (!isAdminUnlocked) return;
+    const search = document.getElementById("searchInput").value.toLowerCase().trim();
+    const formationFilter = document.getElementById("filterFormation").value;
+    const voieFilter = document.getElementById("filterVoie").value;
+    const departementFilter = document.getElementById("filterDepartement").value;
+    const internatFilter = document.getElementById("filterInternat").value;
+    const tbody = document.getElementById("tableBody");
+    const emptyState = document.getElementById("emptyState");
+
+    renderStats();
+
+    let filtered = visiteurs.filter(v => {
+      const vInternat = v.internat || "Non";
+      const vEtab = v.etablissement || "";
+      const vDep = v.departement || "";
+      const vVoies = Array.isArray(v.preferenceVoie) ? v.preferenceVoie : String(v.preferenceVoie || "").split(";").map(s => s.trim()).filter(Boolean);
+      const vFormations = Array.isArray(v.formations) ? v.formations : String(v.formations || "").split(";").map(s => s.trim()).filter(Boolean);
+      const vConn = Array.isArray(v.connaissance) ? v.connaissance : String(v.connaissance || "").split(";").map(s => s.trim()).filter(Boolean);
+
+      const matchFormation = !formationFilter || vFormations.includes(formationFilter);
+      const matchVoie = !voieFilter || vVoies.includes(voieFilter);
+      const matchDep = !departementFilter || vDep === departementFilter;
+      const matchInternat = !internatFilter || vInternat === internatFilter;
+      const haystack = `${v.nom} ${v.prenom} ${v.origine} ${vEtab} ${vDep} ${v.telephone} ${v.email} ${vInternat} ${vVoies.join(" ")} ${vFormations.join(" ")} ${vConn.join(" ")}`.toLowerCase();
+      const matchSearch = !search || haystack.includes(search);
+      return matchFormation && matchVoie && matchDep && matchInternat && matchSearch;
+    });
+
+    filtered.sort((a, b) => {
+      let valA = sortField === "date" ? (a.timestamp || 0) : (Array.isArray(a[sortField]) ? a[sortField].join(", ") : (a[sortField] || ""));
+      let valB = sortField === "date" ? (b.timestamp || 0) : (Array.isArray(b[sortField]) ? b[sortField].join(", ") : (b[sortField] || ""));
+      if (typeof valA === "string") valA = valA.toLowerCase();
+      if (typeof valB === "string") valB = valB.toLowerCase();
+      if (valA < valB) return sortAsc ? -1 : 1;
+      if (valA > valB) return sortAsc ? 1 : -1;
+      return 0;
+    });
+
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      emptyState.classList.remove("hidden");
+      return;
+    }
+
+    emptyState.classList.add("hidden");
+
+    filtered.forEach(v => {
+      const vFormations = Array.isArray(v.formations) ? v.formations : String(v.formations || "").split(";").map(s => s.trim()).filter(Boolean);
+      const vVoies = Array.isArray(v.preferenceVoie) ? v.preferenceVoie : String(v.preferenceVoie || "").split(";").map(s => s.trim()).filter(Boolean);
+      const vConn = Array.isArray(v.connaissance) ? v.connaissance : String(v.connaissance || "").split(";").map(s => s.trim()).filter(Boolean);
+
+      const tr = document.createElement("tr");
+      const tagsHtml = vFormations.map(f => `<span class="tag">${escapeHtml(f)}</span>`).join(" ");
+      const voiesHtml = vVoies.map(w => `<span class="tag-voie">${escapeHtml(w)}</span>`).join(" ") || "-";
+      const connHtml = vConn.map(c => `<span class="tag-canal">${escapeHtml(c)}</span>`).join(" ") || "-";
+      const internatVal = v.internat || "Non";
+      const internatBadge = internatVal === "Oui"
+        ? `<span class="tag-oui">Oui</span>`
+        : `<span class="tag-non">Non</span>`;
+
+      tr.innerHTML = `
+        <td>${escapeHtml(v.date || "")}</td>
+        <td><strong>${escapeHtml(v.nom || "")}</strong></td>
+        <td>${escapeHtml(v.prenom || "")}</td>
+        <td>${escapeHtml(v.origine || "")}</td>
+        <td>${escapeHtml(v.etablissement || "-")}</td>
+        <td>${escapeHtml(v.departement || "-")}</td>
+        <td>${escapeHtml(v.telephone || "")}</td>
+        <td>${escapeHtml(v.email || "")}</td>
+        <td>${internatBadge}</td>
+        <td>${voiesHtml}</td>
+        <td>${tagsHtml}</td>
+        <td>${connHtml}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function clearLocalData() {
+    if (visiteurs.length === 0) return;
+    if (!confirm("Effacer les réponses mises en cache localement sur cet appareil ? (Les données déjà envoyées dans votre Google Sheets restent conservées.)")) return;
+    visiteurs = [];
+    saveToStorage();
+    updateDepartementFilter();
+    renderTable();
+  }
+
+  function exportCSV() {
+    if (visiteurs.length === 0) {
+      alert("Aucune donnée à exporter.");
+      return;
+    }
+
+    const headers = [
+      "Date et Heure",
+      "Nom",
+      "Prénom",
+      "Formation d'origine",
+      "Établissement d'origine",
+      "Département",
+      "Téléphone",
+      "E-mail",
+      "Internat",
+      "Préférence formation",
+      "Formations choisies",
+      "Comment avez-vous connu le lycée"
+    ];
+    const rows = visiteurs.map(v => {
+      const voies = Array.isArray(v.preferenceVoie) ? v.preferenceVoie.join(" ; ") : (v.preferenceVoie || "");
+      const forms = Array.isArray(v.formations) ? v.formations.join(" ; ") : (v.formations || "");
+      const conns = Array.isArray(v.connaissance) ? v.connaissance.join(" ; ") : (v.connaissance || "");
+      return [
+        v.date || "",
+        v.nom || "",
+        v.prenom || "",
+        v.origine || "",
+        v.etablissement || "",
+        v.departement || "",
+        v.telephone || "",
+        v.email || "",
+        v.internat || "Non",
+        voies,
+        forms,
+        conns
+      ];
+    });
+
+    const csvContent = "\uFEFF" + [headers, ...rows]
+      .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(";"))
+      .join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const dateStr = new Date().toISOString().slice(0, 10);
+    link.href = url;
+    link.download = `JPO_Lycee_Norman_Foster_${dateStr}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  saveToStorage();
+</script>
+
+</body>
+</html>
